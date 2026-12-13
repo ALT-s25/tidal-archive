@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#04080f" />
+    <meta
+      name="description"
+      content="潮汐档案 · Explore five imaginary worlds with procedural planetary landscapes and an adaptive soundtrack."
+    />
+    <title>Tidal Archive · 潮汐档案</title>
+    <link rel="icon" href="assets/orbit.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="src/worlds.js"></script>
+    <script defer src="src/space.js"></script>
+    <script defer src="src/sound.js"></script>
+    <script defer src="src/app.js"></script>
+  </head>
+  <body>
+    <canvas id="sky" aria-label="互动星球 · Interactive planet"></canvas>
+    <div id="warp" aria-hidden="true"></div>
+    <main id="ui" hidden>
+      <header>
+        <button id="brand" data-label="about">
+          <svg viewBox="0 0 44 44" class="logo" aria-hidden="true">
+            <circle cx="22" cy="22" r="14.8" />
+            <path d="M36 12C57 6 28 27 10 31-9 35 15 19 26 18M8 34c9-1 25-9 32-16" />
+            <circle cx="33.7" cy="12.4" r="2.6" fill="currentColor" />
+          </svg>
+          <span>Tidal Archive</span>
+        </button>
+        <nav id="tools">
+          <button id="atlas" data-label="atlas" data-icon="orbit"><span data-copy="atlas"></span></button>
+          <button id="sound" data-label="sound" aria-pressed="false">
+            <span id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="sound-label"></span>
+          </button>
+          <button id="lang" data-label="language">EN</button>
+          <button id="photo" data-label="photo" data-icon="camera"></button>
+          <button id="expand" data-label="expand" data-icon="expand"></button>
+        </nav>
+      </header>
+
+      <section id="overview" class="copy">
+        <div class="eyebrow"><i class="star"></i><span id="kind"></span></div>
+        <h1 id="name" aria-live="polite"></h1>
+        <p id="intro"></p>
+        <button class="primary" id="explore" data-icon="arrow"><span data-copy="visit"></span></button>
+      </section>
+      <section id="record" class="copy" hidden>
+        <button id="back" data-icon="back"><span data-copy="back"></span></button>
+        <div class="eyebrow" id="record-label"></div>
+        <h2 id="site"></h2>
+        <p id="reading"></p>
+        <div id="coordinates"></div>
+        <div id="pages">
+          <button class="orb" id="prev-site" data-label="prev" data-icon="prev"></button>
+          <span id="page"></span>
+          <button class="orb" id="next-site" data-label="next" data-icon="next"></button>
+          <button id="locate" data-label="locate" data-icon="locate"></button>
+        </div>
+      </section>
+      <div id="pins" hidden></div>
+      <div id="guide" aria-hidden="true"></div>
+      <aside id="scale">
+        <button data-step="1" data-icon="plus" data-label="zoomIn"></button>
+        <div class="ruler"><i id="notch"></i></div>
+        <button data-step="-1" data-icon="minus" data-label="zoomOut"></button>
+        <button id="phase" data-icon="moon" data-label="phase" aria-pressed="false"></button>
+      </aside>
+
+      <footer>
+        <div id="turn">
+          <button class="orb" id="prev" data-label="prev" data-icon="prev"></button>
+          <button class="orb" id="next" data-label="next" data-icon="next"></button>
+          <span class="counter"><strong id="num"></strong><span>/</span>05</span>
+        </div>
+        <nav id="rail" aria-label="星球 · Planets"></nav>
+        <button id="cruise" aria-pressed="false">
+          <svg viewBox="0 0 38 38" aria-hidden="true">
+            <circle cx="19" cy="19" r="17" opacity=".44" />
+            <circle cx="19" cy="19" r="17" id="progress" pathLength="1" transform="rotate(-90 19 19)" />
+            <path id="play" d="M16 13.5 24 19l-8 5.5Z" fill="currentColor" />
+          </svg>
+          <span data-copy="tour"></span>
+        </button>
+      </footer>
+    </main>
+
+    <aside id="studio" hidden>
+      <button id="exit" class="frost" data-icon="back"><span data-copy="exit"></span></button>
+      <div id="palette" class="frost">
+        <button id="freeze" data-label="freeze" data-icon="pause"></button>
+        <button id="studio-light" data-label="phase" data-icon="moon"></button>
+        <button data-step="-1" data-icon="minus" data-label="zoomOut"></button>
+        <button data-step="1" data-icon="plus" data-label="zoomIn"></button>
+        <button id="reset" data-icon="reset" data-label="reset"></button>
+        <button id="clean" data-icon="hide" data-label="hide"></button>
+        <button id="save" data-icon="save"><span data-copy="save"></span></button>
+      </div>
+    </aside>
+
+    <dialog id="sheet">
+      <button id="close" data-label="close" data-icon="close"></button>
+      <section id="map" hidden>
+        <div class="eyebrow">TIDAL ARCHIVE</div>
+        <h2 data-copy="mapTitle"></h2>
+        <div id="orbit-map"></div>
+      </section>
+      <section id="about" hidden>
+        <div class="eyebrow">TIDAL ARCHIVE</div>
+        <h2 data-copy="title"></h2>
+        <p data-copy="note"></p>
+        <dl id="shortcuts"></dl>
+      </section>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="loading">
+      <div class="spinner"></div>
+      <div>TIDAL ARCHIVE</div>
+      <small id="status">正在接收星图 · Loading the atlas</small>
+      <noscript>请启用 JavaScript · Please enable JavaScript.</noscript>
+    </div>
+  </body>
+</html>
